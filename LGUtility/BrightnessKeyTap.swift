@@ -9,6 +9,8 @@ final class BrightnessKeyTap {
 
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
+    /// Media keys whose press was swallowed and whose release has not arrived yet.
+    private var swallowedMediaKeys: Set<Int> = []
 
     var isRunning: Bool { tap != nil }
 
@@ -68,8 +70,10 @@ final class BrightnessKeyTap {
         let isDown = (nsEvent.data1 & 0xFF00) >> 8 == 0x0A
         let brightnessUp = 2, brightnessDown = 3
         guard keyCode == brightnessUp || keyCode == brightnessDown else { return false }
-        // Swallow the key-up too, but only act on the press.
-        guard isDown else { return onKey != nil }
-        return onKey?(keyCode == brightnessUp) ?? false
+        // A release goes the same way as its press: swallowed only if the press was.
+        guard isDown else { return swallowedMediaKeys.remove(keyCode) != nil }
+        let swallowed = onKey?(keyCode == brightnessUp) ?? false
+        if swallowed { swallowedMediaKeys.insert(keyCode) }
+        return swallowed
     }
 }
