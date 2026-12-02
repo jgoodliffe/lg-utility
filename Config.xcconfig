@@ -1,0 +1,13 @@
+// Signing. Defaults to ad-hoc ("sign to run locally") so the project builds anywhere.
+//
+// To sign with your own team instead, which keeps the Accessibility permission for
+// the brightness keys across rebuilds, create Local.xcconfig next to this file (it is
+// git-ignored) containing:
+//
+//     CODE_SIGN_IDENTITY = Apple Development
+//     DEVELOPMENT_TEAM = YOURTEAMID
+
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
