@@ -1,13 +1,14 @@
-// Signing. Defaults to ad-hoc ("sign to run locally") so the project builds anywhere.
+// Signing and identity. The defaults build anywhere with ad-hoc signing.
 //
-// To sign with your own team instead, which keeps the Accessibility permission for
-// the brightness keys across rebuilds, create Local.xcconfig next to this file (it is
-// git-ignored) containing:
+// To sign with your own team instead, which keeps the permission for the brightness
+// keys across rebuilds, create Local.xcconfig next to this file (it is git-ignored)
+// containing:
 //
 //     CODE_SIGN_IDENTITY = Apple Development
 //     DEVELOPMENT_TEAM = YOURTEAMID
 
 CODE_SIGN_IDENTITY = -
 DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.jgoodliffe.lgutility
 
 #include? "Local.xcconfig"

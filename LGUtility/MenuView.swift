@@ -126,10 +126,12 @@ struct MenuView: View {
             Toggle("Keyboard brightness keys control the LG", isOn: $controller.keysEnabled)
                 .toggleStyle(.checkbox)
             if controller.keysNeedPermission {
-                Text("Needs Accessibility permission: System Settings → Privacy & Security → Accessibility → LG Utility.")
+                Text("Needs permission: System Settings → Privacy & Security → \(DisplayController.controlPermissionName) → LG Utility.")
                     .font(.caption)
                     .foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
+                Button("Open settings") { controller.openAccessibilitySettings() }
+                    .controlSize(.small)
             }
         }
     }

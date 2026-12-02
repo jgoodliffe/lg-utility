@@ -151,6 +151,26 @@ final class DisplayController: ObservableObject {
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
 
+    // MARK: Permission
+
+    /// What System Settings calls the permission that lets an app post input events.
+    /// macOS 27.3 renamed it and reserved "Accessibility" for assistive apps.
+    static var controlPermissionName: String {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let renamed = version.majorVersion > 27 || (version.majorVersion == 27 && version.minorVersion >= 3)
+        return renamed ? "System & App Protection Override" : "Accessibility"
+    }
+
+    func openAccessibilitySettings() {
+        let panes = [
+            "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility",
+            "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility",
+        ]
+        for pane in panes {
+            if let url = URL(string: pane), NSWorkspace.shared.open(url) { return }
+        }
+    }
+
     // MARK: Sync with a reference display
 
     var syncTarget: Int? {

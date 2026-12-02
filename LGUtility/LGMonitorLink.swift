@@ -33,6 +33,7 @@ final class LGMonitorLink: @unchecked Sendable {
         let matching: [String: Any] = [
             kIOHIDVendorIDKey: LGHIDFrame.vendorID,
             kIOHIDProductIDKey: LGHIDFrame.productID,
+            kIOHIDPrimaryUsagePageKey: 0xFF00,
         ]
         IOHIDManagerSetDeviceMatching(manager, matching as CFDictionary)
         let context = Unmanaged.passUnretained(self).toOpaque()
